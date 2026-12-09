@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a151e">
+  <title>잔향 수색</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <span class="emblem" aria-hidden="true"></span>
+      <div>
+        <h1>잔향 수색</h1>
+        <p>스캔 구역을 겹쳐 유물의 위치를 찾으세요.</p>
+      </div>
+    </header>
+
+    <nav id="levels" class="levels" aria-label="퍼즐 선택"></nav>
+    <label class="level-menu">
+      <span>퍼즐 선택</span>
+      <select id="level-menu"></select>
+    </label>
+
+    <main class="workspace">
+      <section class="panel map-panel" aria-labelledby="stage-title">
+        <header class="panel-head">
+          <div>
+            <p id="stage-id" class="stage-id"></p>
+            <h2 id="stage-title" tabindex="-1"></h2>
+          </div>
+          <div id="tally" class="tally" role="status" aria-live="polite">
+            <span class="tally-label">유물 후보</span>
+            <span id="tally-count" class="tally-count"></span>
+          </div>
+        </header>
+
+        <div id="map" class="map">
+          <div id="letters" class="axis axis-letters" aria-hidden="true"></div>
+          <div id="numbers" class="axis axis-numbers" aria-hidden="true"></div>
+          <div id="board" class="board" role="group" aria-label="유물 탐사 지도">
+            <div id="cells" class="cells"></div>
+            <div id="outlines" class="outlines" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="marking" role="group" aria-label="표시 방식">
+          <button id="relic-mode" class="mode" type="button" aria-pressed="true"><span class="gem" aria-hidden="true"></span>유물 후보</button>
+          <button id="empty-mode" class="mode empty-mode" type="button" aria-pressed="false"><span class="cross" aria-hidden="true"></span>빈칸 메모</button>
+        </div>
+
+        <div id="hint" class="hint" role="status" aria-live="polite" hidden>
+          <span id="hint-phase" class="hint-phase"></span>
+          <p id="hint-text"></p>
+        </div>
+
+        <div class="actions">
+          <button id="undo" class="secondary" type="button">되돌리기</button>
+          <button id="hint-button" class="secondary" type="button" aria-controls="hint" aria-expanded="false">힌트</button>
+          <button id="verify" class="primary" type="button">검증</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel scan-panel" aria-labelledby="scan-title">
+        <header class="panel-head">
+          <div>
+            <h2 id="scan-title">스캔 카드</h2>
+            <p class="scan-instruction">카드를 최대 두 장 골라 구역을 비교하세요.</p>
+          </div>
+          <span id="scan-count" class="scan-count" aria-label="선택한 카드 수"></span>
+        </header>
+        <div id="scans" class="scans"></div>
+        <p class="scan-legend"><span class="hatch-key" aria-hidden="true"></span>빗금은 두 스캔에 모두 들어간 칸입니다.</p>
+        <p id="tutorial" class="tutorial" hidden></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
